@@ -1,0 +1,52 @@
+This is a script that changes the text color and background color of a certain user's edits on your watchlist page, so they fade into the background (or stand out, if you prefer). The user's entries stay visible. This script handles one user per line you add. If you want to style multiple users, add the script multiple times (see [[#Multiple users|Multiple users]]). If you need help with this script, ask [[User:Widgetkid|Widgetkid]] and he'll be happy to help!
+
+== Installation ==
+Open your [{{fullurl:Special:MyPage/common.js|action=edit}} common.js] and add the following script:
+
+{{#tag:syntaxhighlight|
+mw.loader.load('/w/index.php?title=User:Widgetkid/sandbox/{{{name|{{SUBPAGENAME}}}}}.js&action=raw&ctype=text/javascript&username=ENTER_USERNAME_HERE&textcolor=333333&bgcolor=101418'); // Fade a certain user on the watchlist. Backlink: [[User:Widgetkid/sandbox/{{{name|{{SUBPAGENAME}}}}}.js]]
+|lang=javascript}}
+
+Replace "ENTER_USERNAME_HERE" with the username of the editor you want to style.
+
+== Parameters ==
+{| class="wikitable"
+! Parameter !! Required? !! Default !! Description
+|-
+| <code>username</code> || Yes || (none) || The editor to style. Not case-sensitive. Underscores and spaces are treated the same.
+|-
+| <code>textcolor</code> || No || <code>333333</code> (#333333) || Color of all text on the line, including the time and links.
+|-
+| <code>bgcolor</code> || No || <code>101418</code> (#101418) || Background color behind the line's text.
+|}
+
+If you leave out <code>textcolor</code> or <code>bgcolor</code>, the default is used. The defaults are a dark, low-contrast "faded" look intended for dark mode. If you use a light theme, choose colors that work for you.
+
+=== Color formats ===
+Colors can be entered in any of these ways:
+* Hex without the <code>#</code> (recommended): <code>textcolor=333333</code>
+* Hex with the <code>#</code> encoded as <code>%23</code>: <code>textcolor=%23333333</code>
+* A named CSS color: <code>textcolor=gray</code>
+* A CSS color function, with spaces encoded as <code>%20</code>: <code>bgcolor=rgb(16,20,24)</code>
+
+Do '''not''' type a raw <code>#</code> in the URL. Browsers treat everything after it as a page anchor, so the color will be ignored and the default used. Colors that can't be understood also fall back to the defaults.
+
+== Usage ==
+Once you have installed the script, you've finished everything! Now when you open your watchlist, edits and log entries by that editor will use your chosen colors. The time is faded along with the rest of the line, but the bullet and the N / m / b markers are left as they are.
+
+Notes:
+* Only lines for a single edit or log entry are styled. A collapsed group such as "3 changes" is not styled, even if the user is its only editor. Once you expand the group, that user's individual rows are styled.
+* Links on the line (page, diff, hist, talk, contribs, etc.) are forced to the text color too.
+* Like the watchlist itself, the script works only on [[Special:Watchlist]]. Changes made after the page loads, such as live updates or changing filters, are not styled until you reload the page.
+
+== Multiple users ==
+Add the script once per user, each with its own username and, if you like, its own colors:
+
+{{#tag:syntaxhighlight|
+mw.loader.load('/w/index.php?title=User:Widgetkid/sandbox/{{{name|{{SUBPAGENAME}}}}}.js&action=raw&ctype=text/javascript&username=ExampleUserOne&textcolor=333333&bgcolor=101418');
+mw.loader.load('/w/index.php?title=User:Widgetkid/sandbox/{{{name|{{SUBPAGENAME}}}}}.js&action=raw&ctype=text/javascript&username=ExampleUserTwo&textcolor=ffcc00&bgcolor=2a2000');
+|lang=javascript}}
+
+== Troubleshooting ==
+* Nothing changes: Check that the username matches exactly (apart from capitalization) and that you are on [[Special:Watchlist]]. You may need to [[WP:BYPASS|bypass your cache]].
+* Layout changes by Wikipedia can break this script. If it stops working, ask [[User:Widgetkid|Widgetkid]].

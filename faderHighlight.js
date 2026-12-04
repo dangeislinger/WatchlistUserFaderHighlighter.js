@@ -60,27 +60,30 @@
 		}
 
 		var names = document.querySelectorAll( 'a.mw-userlink bdi' );
+		var matched = 0;
+		var styled = 0;
 		for ( var i = 0; i < names.length; i++ ) {
 			var bdi = names[i];
 			if ( normalizeName( bdi.textContent ) !== target ) {
 				continue;
 			}
+			matched++;
 
-			// Only style lines for a single edit/log entry. Those show the (talk | contribs)
-			// tools right after the username. Collapsed group headers, which list
-			// editors like "[User (2×)]", don't, so they are skipped. The individual rows
-			// inside an expanded group do have it, so they get styled.
 			var userLink = bdi.closest( 'a' );
-			var tools = userLink && userLink.nextElementSibling;
-			if ( !tools || !tools.classList.contains( 'mw-usertoollinks' ) ) {
-				continue;
-			}
-
-			var row = userLink.closest( 'tr, li' );
+			var row = userLink && userLink.closest( 'tr, li' );
 			if ( !row ) {
 				continue;
 			}
 
+			// Only style lines for a single edit/log entry. Those rows contain the
+			// (talk | contribs) tools. Collapsed group headers, which list editors like
+			// "[User (2×)]", don't, so they are skipped. The individual rows inside an
+			// expanded group do have them, so they get styled.
+			if ( !row.querySelector( '.mw-usertoollinks' ) ) {
+				continue;
+			}
+
+			styled++;
 			if ( row.tagName === 'TR' ) {
 				// Grouped ("enhanced") layout: style the time and the line text,
 				// but leave the bullet / N / m / b marker cells alone.
@@ -99,5 +102,6 @@
 				applyStyle( row );
 			}
 		}
+		console.log( '[faderHighlight] ' + target + ': ' + matched + ' username matches, ' + styled + ' lines styled.' );
 	} );
 }() );

@@ -61,4 +61,4 @@ importScript('User:Daniel Quinlan/Scripts/Catatonic.js'); // Backlink: [[User:Da
 importScript('User:SD0001/easy-merge.js'); // Backlink: [[User:SD0001/easy-merge.js]]
 importScript('User:Widgetkid/sandbox/RecordingCover.js'); // Backlink: [[User:Widgetkid/sandbox/RecordingCover.js]]
 importScript('User:Widgetkid/sandbox/NeedsInfoboxRemover.js'); // Backlink: [[User:Widgetkid/sandbox/NeedsInfoboxRemover.js]]
-mw.loader.load('/w/index.php?title=User:Widgetkid/sandbox/faderHighlighter.js&action=raw&ctype=text/javascript&username=Jevansen&textcolor=333333&bgcolor=101418'); // Fade a certain user on the watchlist. Backlink: [[User:Widgetkid/sandbox/faderHighlighter.js]]
+mw.loader.load('/w/index.php?title=User:Widgetkid/sandbox/faderHighlight.js&action=raw&ctype=text/javascript&username=ENTER_USERNAME_HERE&textcolor=333333&bgcolor=101418'); // Fade a certain user on the watchlist. Backlink: [[User:Widgetkid/sandbox/faderHighlight.js]]

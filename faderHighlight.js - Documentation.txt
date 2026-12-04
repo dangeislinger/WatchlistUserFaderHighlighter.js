@@ -4,7 +4,7 @@ This is a script that changes the text color and background color of a certain u
 Open your [{{fullurl:Special:MyPage/common.js|action=edit}} common.js] and add the following script:
 
 {{#tag:syntaxhighlight|
-mw.loader.load('/w/index.php?title=User:Widgetkid/script/{{{name|{{SUBPAGENAME}}}}}.js&action=raw&ctype=text/javascript&username=ENTER_USERNAME_HERE&textcolor=333333&bgcolor=101418'); // Fade a certain user on the watchlist. Backlink: [[User:Widgetkid/script/{{{name|{{SUBPAGENAME}}}}}.js]]
+mw.loader.load('/w/index.php?title=User:Widgetkid/sandbox/{{{name|{{SUBPAGENAME}}}}}.js&action=raw&ctype=text/javascript&username=ENTER_USERNAME_HERE&textcolor=333333&bgcolor=101418'); // Fade a certain user on the watchlist. Backlink: [[User:Widgetkid/sandbox/{{{name|{{SUBPAGENAME}}}}}.js]]
 |lang=javascript}}
 
 Replace "ENTER_USERNAME_HERE" with the username of the editor you want to style.
@@ -43,8 +43,8 @@ Notes:
 Add the script once per user, each with its own username and, if you like, its own colors:
 
 {{#tag:syntaxhighlight|
-mw.loader.load('/w/index.php?title=User:Widgetkid/script/{{{name|{{SUBPAGENAME}}}}}.js&action=raw&ctype=text/javascript&username=ExampleUserOne&textcolor=333333&bgcolor=101418');
-mw.loader.load('/w/index.php?title=User:Widgetkid/script/{{{name|{{SUBPAGENAME}}}}}.js&action=raw&ctype=text/javascript&username=ExampleUserTwo&textcolor=ffcc00&bgcolor=2a2000');
+mw.loader.load('/w/index.php?title=User:Widgetkid/sandbox/{{{name|{{SUBPAGENAME}}}}}.js&action=raw&ctype=text/javascript&username=ExampleUserOne&textcolor=333333&bgcolor=101418');
+mw.loader.load('/w/index.php?title=User:Widgetkid/sandbox/{{{name|{{SUBPAGENAME}}}}}.js&action=raw&ctype=text/javascript&username=ExampleUserTwo&textcolor=ffcc00&bgcolor=2a2000');
 |lang=javascript}}
 
 == Troubleshooting ==

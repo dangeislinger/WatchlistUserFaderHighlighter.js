@@ -1,4 +1,4 @@
-// Fade/highlight a certain user's edits on the watchlist. Backlink: [[User:Widgetkid/script/faderHighlight.js]]
+// Fade/highlight a certain user's edits on the watchlist. Backlink: [[User:Widgetkid/sandbox/faderHighlight.js]]
 
 // NOTE: Future changes to the Wikipedia layout may break this script.
 
